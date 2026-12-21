@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Магазинчик за листики 🍃</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <p class="greeting" id="greeting">Привет! 🌿</p>
+          <h1 class="title">Лавка листиков</h1>
+        </div>
+        <div class="balance-card" aria-label="Твой баланс">
+          <span class="balance-leaf">🍃</span>
+          <div class="balance-info">
+            <span class="balance-value" id="balance">0</span>
+            <span class="balance-label">листиков</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="shop" role="tab">🛍 Награды</button>
+        <button class="tab" data-tab="orders" role="tab">📜 Мои покупки</button>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section id="tab-shop">
+        <div class="categories" id="categories"></div>
+        <div class="rewards-grid" id="rewards-list">
+          <div class="loader">Загружаем уютные награды... 🌱</div>
+        </div>
+      </section>
+
+      <section id="tab-orders" class="hidden">
+        <div class="orders-list" id="orders-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Модальное окно подтверждения покупки -->
+  <div class="modal-backdrop hidden" id="buy-modal">
+    <div class="modal">
+      <div class="modal-emoji" id="modal-emoji">🎁</div>
+      <h2 class="modal-title" id="modal-title">Награда</h2>
+      <p class="modal-desc" id="modal-desc"></p>
+
+      <div class="modal-price-row">
+        <span>Стоимость:</span>
+        <strong id="modal-price">0 🍃</strong>
+      </div>
+      <div class="modal-price-row muted">
+        <span>Останется после покупки:</span>
+        <span id="modal-after">0 🍃</span>
+      </div>
+
+      <label class="note-label" for="order-note">Пожелание (необязательно):</label>
+      <textarea
+        id="order-note"
+        class="note-input"
+        rows="2"
+        maxlength="200"
+        placeholder="Например: сегодня вечером или прямо сейчас ✨"
+      ></textarea>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel">Отмена</button>
+        <button class="btn btn-primary" id="modal-confirm">Купить за 🍃</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Уведомление -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
