@@ -135,6 +135,11 @@ function resolveTargetUser(data, arg) {
     return nonAdmins[0];
   }
 
+  // Если пока только админ открыл бота, начисляем ему для теста
+  if (ADMIN_CHAT_ID && data.users[ADMIN_CHAT_ID]) {
+    return data.users[ADMIN_CHAT_ID];
+  }
+
   return null;
 }
 
@@ -190,7 +195,7 @@ bot.command('balance', async (ctx) => {
   return ctx.reply(`Твой баланс: <b>${user.balance} 🍃</b>`, { parse_mode: 'HTML' });
 });
 
-async function handleBalanceChange(ctx, sign) {
+async function handleBalanceChange(ctx, mode) {
   const senderId = String(ctx.from?.id || '');
   if (!ADMIN_CHAT_ID) {
     return ctx.reply('⚠️ Сначала укажи ADMIN_CHAT_ID в настройках. Узнать свой ID можно командой /myid.');
@@ -209,20 +214,23 @@ async function handleBalanceChange(ctx, sign) {
     targetArg = args[0];
     amountStr = args[1];
   } else {
-    const cmd = sign > 0 ? '/add' : '/sub';
-    return ctx.reply(`Использование: <code>${cmd} 20</code> или <code>${cmd} @username 20</code>`, {
+    const cmd = mode === 'set' ? '/set' : mode === 'sub' ? '/sub' : '/add';
+    return ctx.reply(`Использование: <code>${cmd} 100</code> или <code>${cmd} @username 100</code>`, {
       parse_mode: 'HTML'
     });
   }
 
   const amount = parseInt(amountStr, 10);
-  if (!Number.isFinite(amount) || amount <= 0) {
-    return ctx.reply('Укажи положительное целое число листиков, например: <code>/add 25</code>', {
+  if (!Number.isFinite(amount) || (mode !== 'set' && amount === 0) || (mode === 'set' && amount < 0)) {
+    return ctx.reply('Укажи целое число листиков, например: <code>/add 500</code> или <code>/set 1000</code>', {
       parse_mode: 'HTML'
     });
   }
 
   const data = loadData();
+  if (ctx.from) {
+    ensureUser(data, ctx.from);
+  }
   const target = resolveTargetUser(data, targetArg);
   if (!target) {
     return ctx.reply(
@@ -230,10 +238,17 @@ async function handleBalanceChange(ctx, sign) {
     );
   }
 
-  target.balance = Math.max(0, target.balance + sign * amount);
+  const delta = mode === 'sub' ? -Math.abs(amount) : mode === 'add' ? amount : amount - target.balance;
+  target.balance = Math.max(0, target.balance + delta);
   saveData(data);
 
-  const actionText = sign > 0 ? `Начислено +${amount} 🍃` : `Списано -${amount} 🍃`;
+  const actionText =
+    mode === 'set'
+      ? `Установлен баланс ${target.balance} 🍃`
+      : delta >= 0
+        ? `Начислено +${delta} 🍃`
+        : `Списано ${delta} 🍃`;
+
   await ctx.reply(
     `✅ ${actionText} для <b>${escapeHtml(target.firstName)}</b>.\nТекущий баланс: <b>${target.balance} 🍃</b>`,
     { parse_mode: 'HTML' }
@@ -243,9 +258,9 @@ async function handleBalanceChange(ctx, sign) {
   if (target.id !== ADMIN_CHAT_ID) {
     try {
       const userMsg =
-        sign > 0
-          ? `🌿 Тебе начислили <b>+${amount} листиков</b>!\nТеперь у тебя: <b>${target.balance} 🍃</b>`
-          : `🍂 У тебя списали ${amount} листиков.\nТекущий баланс: <b>${target.balance} 🍃</b>`;
+        delta >= 0
+          ? `🌿 Тебе начислили <b>+${delta} листиков</b>!\nТеперь у тебя: <b>${target.balance} 🍃</b>`
+          : `🍂 Твой баланс изменился.\nТекущий баланс: <b>${target.balance} 🍃</b>`;
       await bot.api.sendMessage(target.id, userMsg, { parse_mode: 'HTML' });
     } catch (err) {
       console.error('Не удалось отправить уведомление пользователю:', err.message);
@@ -253,8 +268,9 @@ async function handleBalanceChange(ctx, sign) {
   }
 }
 
-bot.command('add', (ctx) => handleBalanceChange(ctx, 1));
-bot.command('sub', (ctx) => handleBalanceChange(ctx, -1));
+bot.command('add', (ctx) => handleBalanceChange(ctx, 'add'));
+bot.command('sub', (ctx) => handleBalanceChange(ctx, 'sub'));
+bot.command('set', (ctx) => handleBalanceChange(ctx, 'set'));
 
 bot.command('help', async (ctx) => {
   await ctx.reply(
@@ -263,8 +279,9 @@ bot.command('help', async (ctx) => {
       `/balance — посмотреть баланс\n` +
       `/myid — узнать свой Telegram ID\n\n` +
       `<b>Для админа:</b>\n` +
-      `/add 20 — начислить 20 листиков\n` +
-      `/sub 10 — списать 10 листиков`,
+      `/add 500 — начислить любое количество (можно и с минусом: /add -50)\n` +
+      `/sub 10 — списать 10 листиков\n` +
+      `/set 1000 — установить точный баланс`,
     { parse_mode: 'HTML' }
   );
 });
