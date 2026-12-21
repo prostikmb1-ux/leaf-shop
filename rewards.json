@@ -1,50 +1,130 @@
 [
   {
-    "id": "massage",
-    "title": "Массаж спины и плеч",
-    "description": "20 минут полного расслабления в любое время по твоему желанию",
-    "price": 15,
-    "emoji": "💆‍♀️",
-    "category": "Уют"
+    "id": "food_chips",
+    "title": "Чипсы",
+    "description": "Хрустящие любимые чипсы к фильму или просто так",
+    "price": 100,
+    "emoji": "🥔",
+    "category": "Еда"
   },
   {
-    "id": "coffee",
-    "title": "Кофе или матча в постель",
-    "description": "Приготовлю твой любимый напиток утром с чем-нибудь вкусным",
-    "price": 10,
-    "emoji": "☕",
-    "category": "Вкусняшки"
+    "id": "food_kinder",
+    "title": "Киндер",
+    "description": "Вкусный шоколад и маленький сюрприз внутри",
+    "price": 90,
+    "emoji": "🍫",
+    "category": "Еда"
   },
   {
-    "id": "movie_night",
-    "title": "Вечер кино на твой выбор",
-    "description": "Смотрим любой фильм или сериал, который выберешь ты, + попкорн",
-    "price": 20,
-    "emoji": "🍿",
-    "category": "Свидания"
+    "id": "food_sushi",
+    "title": "Суши",
+    "description": "Свежие роллы и суши на твой выбор",
+    "price": 400,
+    "emoji": "🍣",
+    "category": "Еда"
   },
   {
-    "id": "sweet_treat",
-    "title": "Любимая вкусняшка",
-    "description": "Шоколадка, пирожное или всё, что захочется прямо сейчас",
-    "price": 12,
-    "emoji": "🍰",
-    "category": "Вкусняшки"
+    "id": "food_pizza",
+    "title": "Пицца",
+    "description": "Горячая ароматная пицца с любимой начинкой",
+    "price": 350,
+    "emoji": "🍕",
+    "category": "Еда"
   },
   {
-    "id": "date_dinner",
-    "title": "Ужин при свечах",
-    "description": "Приготовлю вкусный ужин или закажем из любимого ресторана",
-    "price": 45,
-    "emoji": "🕯️",
-    "category": "Свидания"
+    "id": "food_burger",
+    "title": "Бургер",
+    "description": "Сочный бургер, когда хочется чего-то вкусного",
+    "price": 300,
+    "emoji": "🍔",
+    "category": "Еда"
   },
   {
-    "id": "wish_card",
-    "title": "Исполнение желания",
-    "description": "Любое небольшое желание на твое усмотрение без лишних вопросов",
-    "price": 60,
-    "emoji": "✨",
-    "category": "Особое"
+    "id": "val_475",
+    "title": "475 VP",
+    "description": "Пополнение Valorant Points на твой аккаунт",
+    "price": 150,
+    "emoji": "🎮",
+    "category": "Донат в Валорант"
+  },
+  {
+    "id": "val_1000",
+    "title": "1000 VP",
+    "description": "Пополнение Valorant Points на твой аккаунт",
+    "price": 300,
+    "emoji": "🎮",
+    "category": "Донат в Валорант"
+  },
+  {
+    "id": "val_2050",
+    "title": "2050 VP",
+    "description": "Отличный запас VP на крутой скин",
+    "price": 600,
+    "emoji": "💎",
+    "category": "Донат в Валорант"
+  },
+  {
+    "id": "val_3650",
+    "title": "3650 VP",
+    "description": "Большой набор VP для любимых скинов",
+    "price": 1100,
+    "emoji": "💎",
+    "category": "Донат в Валорант"
+  },
+  {
+    "id": "val_5350",
+    "title": "5350 VP",
+    "description": "Максимальный запас Valorant Points!",
+    "price": 1500,
+    "emoji": "👑",
+    "category": "Донат в Валорант"
+  },
+  {
+    "id": "clothes_wheel",
+    "title": "Билет на прокрут колеса с одеждой",
+    "description": "Крутим колесо удачи и выбираем новую вещь!",
+    "price": 1099,
+    "emoji": "👗",
+    "category": "Одежда"
+  },
+  {
+    "id": "drink_cola",
+    "title": "Кока-кола",
+    "description": "Освежающая баночка или бутылочка колы",
+    "price": 80,
+    "emoji": "🥤",
+    "category": "Напитки"
+  },
+  {
+    "id": "drink_sprite",
+    "title": "Спрайт",
+    "description": "Прохладный лимонно-лаймовый спрайт",
+    "price": 80,
+    "emoji": "🍋",
+    "category": "Напитки"
+  },
+  {
+    "id": "drink_energy",
+    "title": "Энергетик",
+    "description": "Заряд бодрости на твой выбор",
+    "price": 80,
+    "emoji": "⚡",
+    "category": "Напитки"
+  },
+  {
+    "id": "drink_fanta",
+    "title": "Фанта",
+    "description": "Яркая апельсиновая фанта",
+    "price": 80,
+    "emoji": "🍊",
+    "category": "Напитки"
+  },
+  {
+    "id": "drink_juice",
+    "title": "Сок",
+    "description": "Любой любимый фруктовый сок",
+    "price": 80,
+    "emoji": "🧃",
+    "category": "Напитки"
   }
 ]
