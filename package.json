@@ -1,0 +1,17 @@
+{
+  "name": "leaf-shop-tma",
+  "version": "1.0.0",
+  "description": "Милый Telegram Mini App магазин наград за листики",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "grammy": "^1.30.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
